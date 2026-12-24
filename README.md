@@ -39,6 +39,8 @@ Source: https://developers.openai.com/api/docs/deprecations (checked 2026-12-24)
 
 The full list with every snapshot is in `MODELS` at the top of `sunset_check.py`. It holds every row of the model table under "Upcoming deprecations" on [OpenAI's deprecations page](https://developers.openai.com/api/docs/deprecations) as of December 24, 2026. If the page changes, open an issue and I'll update the table.
 
+Text-to-speech is the one rewrite on January 6. [docs/tts-1-to-realtime.md](docs/tts-1-to-realtime.md) walks through moving `/v1/audio/speech` code to the Realtime API, with a replacement tested against the live API in [docs/speak_realtime.py](docs/speak_realtime.py).
+
 One item on that page can't be found by reading code: from January 11, 2027, GPT-5.2, GPT-5.4 and GPT-5.4 mini with EU data residency stop accepting `service_tier` `fast` or `priority`. If you use EU data residency, check your request settings by hand.
 
 ## Usage
