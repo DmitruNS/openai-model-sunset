@@ -81,6 +81,8 @@ python -m unittest -v test_sunset_check
 
 If the scan shows text-to-speech or transcription code, that part is a rewrite, not a rename. I can do this migration for a fixed price: your code moved to the replacement models, tested against the live API with your key, before the shutdown date. Open an issue titled "Migration help" with the scan output, and I'll reply with a price and a date.
 
+Fixed prices, the $49 audit and how ordering works are on one page: https://crewzo.dev/sunset/
+
 ## License
 
 MIT
