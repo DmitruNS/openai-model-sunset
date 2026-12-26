@@ -22,7 +22,7 @@ One HTTP request in, an audio file out. The Realtime API is a session instead: y
 
 ## The replacement
 
-Python 3.10+, one dependency (`pip install websockets`, version 16 or newer), `OPENAI_API_KEY` in the environment.
+Python 3.10+, one dependency, `pip install websockets` version 16 or newer, and `OPENAI_API_KEY` in the environment.
 
 ```python
 import asyncio, base64, json, os, re, sys, wave
@@ -87,11 +87,11 @@ $ ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -of comp
 stream|codec_name=pcm_s16le|sample_rate=24000|channels=1
 ```
 
-A second run with numbers and a time ("Tractor 4417 leaves the barn at 6:30 on March 3, with 12 bales of hay.", voice `alloy`) also came back `exact: True`, 6.6 seconds of audio.
+A second run with numbers and a time, "Tractor 4417 leaves the barn at 6:30 on March 3, with 12 bales of hay." in voice `alloy`, also came back `exact: True`, 6.6 seconds of audio.
 
 ## Six things that change besides the code
 
-**1. The model is told what to do, not just given text.** `tts-1` read its input. A realtime model answers its input. The instructions above keep it reading, but OpenAI warns on the deprecations page that "the generated speech may not match your text word for word." That's why `speak()` returns `exact`: it compares the words of the model's transcript with your text. Keep in mind the transcript is the model's own text for its audio, not an independent listen. If an exact reading matters (legal text, codes, prices), run the WAV through speech-to-text and compare that.
+**1. The model is told what to do, not just given text.** `tts-1` read its input. A realtime model answers its input. The instructions above keep it reading, but OpenAI warns on the deprecations page that "the generated speech may not match your text word for word." That's why `speak()` returns `exact`: it compares the words of the model's transcript with your text. Keep in mind the transcript is the model's own text for its audio, not an independent listen. If an exact reading matters, as with legal text, codes or prices, run the WAV through speech-to-text and compare that.
 
 **2. Some voices are gone.** The Realtime voices are `alloy`, `ash`, `ballad`, `coral`, `echo`, `sage`, `shimmer`, `verse`, `marin` and `cedar`; OpenAI recommends `marin` or `cedar` for quality. `fable`, `nova` and `onyx`, which `tts-1` had, aren't in that list. If your product uses one of them, someone has to pick and approve a new voice before January 6.
 
